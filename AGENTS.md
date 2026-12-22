@@ -17,7 +17,7 @@
 
 ### Always
 
-- 修改 `.md` 后通过 `pre-commit run markdownlint` 验证格式
+- 修改 `.md` 后通过 `prek run markdownlint` 验证格式
 - 修改任何 `SKILL.md` 后,重算 sha256 并同步 `.well-known/agent-skills/index.json` 的 `digest` 与 `description`(三处必须逐字一致:frontmatter、index.json、实际文件)
 - 新增/移除技能目录时,同步更新 `.well-known/agent-skills/index.json` 与 `.claude-plugin/marketplace.json` 的 `skills`
 - 提交信息使用 Conventional Commits;每完成一个逻辑单元立即原子提交
@@ -25,7 +25,7 @@
 
 ### Ask
 
-- 需修改 `.markdownlint.toml` 基线或 `.pre-commit-config.yaml` 钩子逻辑时先确认
+- 需修改 `.markdownlint.toml` 基线或 `prek.toml` 钩子逻辑时先确认
 - 需要新增、移除或拆分技能时先确认
 
 ### Never
@@ -38,15 +38,15 @@
 
 ```bash
 # 全量校验(提交前必跑)
-pre-commit run --all-files
+prek run --all-files
 
 # 单独任务
-pre-commit run markdownlint
-pre-commit run check-well-known-list        # skills/ 目录与 index.json 双向一致
-pre-commit run check-well-known-digest      # index.json digest 与 SKILL.md 匹配
-pre-commit run check-skill-name-consistency # frontmatter name/description 与 index.json 一致
-pre-commit run check-plugin-skills-list     # marketplace.json skills 与技能目录一致
-pre-commit run check-skill-md-format        # frontmatter 字段格式与 body 行数合规
+prek run markdownlint
+prek run check-well-known-list        # skills/ 目录与 index.json 双向一致
+prek run check-well-known-digest      # index.json digest 与 SKILL.md 匹配
+prek run check-skill-name-consistency # frontmatter name/description 与 index.json 一致
+prek run check-plugin-skills-list     # marketplace.json skills 与技能目录一致
+prek run check-skill-md-format        # frontmatter 字段格式与 body 行数合规
 
 # 修改 SKILL.md 后更新 digest
 sha256sum skills/<name>/SKILL.md
@@ -65,5 +65,5 @@ sha256sum skills/<name>/SKILL.md
 
 - 代理反复忽略某条规则 → 补充到对应边界节
 - 代理已能稳定遵循某条规则 → 从边界节移除(已内化)
-- 规则可被 hook 或 lint 强制 → 迁移到 `.pre-commit-config.yaml`,指向工具配置
+- 规则可被 hook 或 lint 强制 → 迁移到 `prek.toml`,指向工具配置
 - 边界节膨胀超过 10 条 → 审计精简,工具可强制的移出
